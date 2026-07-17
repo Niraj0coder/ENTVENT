@@ -67,6 +67,47 @@
     protect: true,
   });
 
+  // Anchor navigation fix:
+  // 1) Links pointing to a section on the CURRENT page scroll smoothly on first click.
+  // 2) When landing on a page with a #hash, re-scroll after full load so
+  //    images/sliders initializing don't shift the target out of view.
+  function scrollToHash(hash, smooth) {
+    if (!hash || hash === "#") return false;
+    var target = document.querySelector(hash);
+    if (!target) return false;
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+    return true;
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href*="#"]');
+    if (!link) return;
+    var url = new URL(link.getAttribute("href"), window.location.href);
+    // Same page (treat "/" and "/index.html" as the same document)
+    var samePage =
+      url.pathname === window.location.pathname ||
+      url.pathname.replace(/index\.html$/, "") ===
+        window.location.pathname.replace(/index\.html$/, "");
+    if (samePage && url.hash) {
+      if (scrollToHash(url.hash, true)) {
+        e.preventDefault();
+        history.pushState(null, "", url.hash);
+        // close mobile menu if open
+        var menu = document.querySelector(".main-menu");
+        if (menu) menu.classList.remove("show-menu");
+      }
+    }
+  });
+
+  window.addEventListener("load", function () {
+    if (window.location.hash) {
+      // wait a tick for sliders/images to settle, then correct the position
+      setTimeout(function () {
+        scrollToHash(window.location.hash, false);
+      }, 300);
+    }
+  });
+
   // sticky header
   const header = document.querySelector(".header-area");
 
@@ -79,6 +120,29 @@
     delay: 10,
     time: 1000,
   });
+
+  // Home1 Banner Slider (hero)
+  if (document.querySelector(".home1-banner-slider")) {
+    new Swiper(".home1-banner-slider", {
+      slidesPerView: 1,
+      speed: 1200,
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".home1-banner-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".banner-slider-next",
+        prevEl: ".banner-slider-prev",
+      },
+    });
+  }
 
   // Home1 Feature Slider
   var swiper = new Swiper(".home1-feature-slider", {

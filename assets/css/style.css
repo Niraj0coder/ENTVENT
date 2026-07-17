@@ -30966,4 +30966,88 @@ header.style-4 .mobile-logo-area .menu-close-btn:hover i {
   .project-metro-card.two .project-content-wrap .project-content h3 a {
     font-size: 25px;
   }
-}/*# sourceMappingURL=style.css.map */
+}
+
+/* Anchor targets: offset for sticky header so section titles are not hidden */
+#scroll-section,
+#our-products,
+#contact {
+  scroll-margin-top: 110px;
+}
+
+/* Home1 banner hero slider */
+.home1-banner-slider {
+  position: relative;
+}
+.home1-banner-slider .banner-wrapper {
+  background-position: center;
+}
+.home1-banner-pagination {
+  position: absolute;
+  bottom: 25px !important;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.home1-banner-pagination .swiper-pagination-bullet {
+  width: 30px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  transition: 0.35s;
+}
+.home1-banner-pagination .swiper-pagination-bullet-active {
+  background-color: var(--primary-color1);
+  width: 45px;
+}
+.home1-banner-slider .banner-content h1,
+.home1-banner-slider .banner-content .btn-grp {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+.home1-banner-slider .banner-content .btn-grp {
+  transition-delay: 0.5s;
+}
+.home1-banner-slider .swiper-slide-active .banner-content h1,
+.home1-banner-slider .swiper-slide-active .banner-content .btn-grp {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home1-banner-arrow {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .home1-banner-arrow {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color1, #ff5e14);
+    color: #ffffff;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+  .home1-banner-arrow:hover {
+    background-color: var(--title-color, #1a1a1a);
+  }
+  .home1-banner-arrow.banner-slider-prev {
+    left: 40px;
+  }
+  .home1-banner-arrow.banner-slider-next {
+    right: 40px;
+  }
+}
+/*# sourceMappingURL=style.css.map */
